@@ -16,9 +16,6 @@ const NAV_LINKS = [
   { href: "#contact", label: "문의" },
 ];
 
-const MOBILE_SRC = "/assets/video/hero-loop-mobile.mp4";
-const DESKTOP_SRC = "/assets/video/hero-loop-desktop.mp4";
-
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -81,31 +78,32 @@ function Nav() {
 }
 
 export default function Section1Hero() {
-  const [videoSrc, setVideoSrc] = useState(MOBILE_SRC);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(orientation: landscape)");
-    const update = () => setVideoSrc(mq.matches ? DESKTOP_SRC : MOBILE_SRC);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
   return (
     <section
       id="top"
       className="relative flex h-[55svh] min-h-[380px] flex-col overflow-hidden bg-charcoal md:h-[68svh] md:min-h-[480px]"
     >
       <video
-        key={videoSrc}
         className="absolute inset-0 z-0 h-full w-full object-cover"
-        src={videoSrc}
-        poster="/assets/video/hero-loop-poster.jpg"
+        poster="/assets/video/hero-loop-poster.webp"
         autoPlay
         muted
         loop
         playsInline
-      />
+      >
+        <source
+          src="/assets/video/hero-loop-desktop.webm"
+          type="video/webm"
+          media="(orientation: landscape)"
+        />
+        <source
+          src="/assets/video/hero-loop-desktop.mp4"
+          type="video/mp4"
+          media="(orientation: landscape)"
+        />
+        <source src="/assets/video/hero-loop-mobile.webm" type="video/webm" />
+        <source src="/assets/video/hero-loop-mobile.mp4" type="video/mp4" />
+      </video>
       {/* 상단 네비 가독용 얕은 그라디언트만 유지 (멘트·카드 없음) */}
       <div
         aria-hidden="true"

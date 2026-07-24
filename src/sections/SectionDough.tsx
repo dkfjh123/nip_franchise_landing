@@ -18,13 +18,13 @@ const MEDIA: Array<
   {
     type: "video",
     src: "/assets/video/dough-loop.mp4",
-    poster: "/assets/video/dough-loop-poster.jpg",
+    poster: "/assets/video/dough-loop-poster.webp",
     alt: "도우 성형 현장 영상",
   },
   {
     type: "video",
     src: "/assets/video/founder-reel.mp4",
-    poster: "/assets/video/founder-reel-poster.jpg",
+    poster: "/assets/video/founder-reel-poster.webp",
     alt: "노아이디어피자 릴스 영상",
   },
   { type: "img", src: "/assets/dough/dough-still-2.webp", alt: "손으로 늘리는 폴리쉬 도우" },
@@ -107,14 +107,20 @@ export default function SectionDough() {
               ) : (
                 <video
                   className="aspect-[9/16] w-full object-cover"
-                  src={media.src}
                   poster={media.poster}
+                  preload="metadata"
                   autoPlay
                   muted
                   loop
                   playsInline
                   aria-label={media.alt}
-                />
+                >
+                  <source
+                    src={media.src.replace(/\.mp4$/, ".webm")}
+                    type="video/webm"
+                  />
+                  <source src={media.src} type="video/mp4" />
+                </video>
               )}
             </motion.div>
           ))}

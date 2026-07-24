@@ -95,14 +95,17 @@ export default function SectionSpace() {
             <div className="w-[76vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-2xl bg-charcoal">
               <video
                 className="aspect-[3/4] h-full w-full object-cover"
-                src="/assets/video/hero-bg.mp4"
-                poster="/assets/video/hero-poster.jpg"
+                poster="/assets/video/hero-poster.webp"
+                preload="metadata"
                 autoPlay
                 muted
                 loop
                 playsInline
                 aria-label="매장 무드 영상"
-              />
+              >
+                <source src="/assets/video/hero-bg.webm" type="video/webm" />
+                <source src="/assets/video/hero-bg.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
           <p className="mt-4 text-center text-xs font-semibold text-charcoal/40">
@@ -138,14 +141,17 @@ export default function SectionSpace() {
           <motion.div variants={fadeUp} className="overflow-hidden rounded-3xl md:col-span-2">
             <video
               className="h-full w-full object-cover"
-              src="/assets/video/hero-bg.mp4"
-              poster="/assets/video/hero-poster.jpg"
+              poster="/assets/video/hero-poster.webp"
+              preload="metadata"
               autoPlay
               muted
               loop
               playsInline
               aria-label="매장 무드 영상"
-            />
+            >
+              <source src="/assets/video/hero-bg.webm" type="video/webm" />
+              <source src="/assets/video/hero-bg.mp4" type="video/mp4" />
+            </video>
           </motion.div>
           <Cell
             src="/assets/space/render.webp"
