@@ -36,7 +36,7 @@ NIP 3개 사업영역(① 가맹 ② 물류공급 ③ B2B 콜라보) 중 **①�
 - 섹션당 1파일(`src/sections/SectionN*.tsx`) + 상단 주석에 카피 출처 명시 (nip_supply_lp 패턴)
 - 현재 `src/App.tsx`·`index.html`은 임시 시안 — 전면 교체 예정 (다크+앰버 톤은 브랜드 불일치)
 - 폼: Web3Forms (nip_landing `ContactForm.tsx` 참조, 가맹용 ACCESS_KEY 신규 발급 권장)
-- 배포 도메인 미정 (noideapizza.org는 공급 랜딩 점유 중) — 사장님 결정 대기
+- **배포 (2026-07-24 확정)**: GitHub Pages — repo `dkfjh123/nip_franchise_landing`, gh-pages 브랜치, 커스텀 도메인 **franchise.noideapizza.org** (public/CNAME). 재배포: `npm run build` 후 `npx gh-pages -d dist`. DNS는 Cloudflare에 CNAME `franchise` → `dkfjh123.github.io`
 
 ## 디자인 토큰 (공식)
 
