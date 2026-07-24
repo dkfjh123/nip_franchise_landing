@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * 노아이디어피자 공식 디자인 토큰
+ * 출처: workspace-100b\brands\noideapizza\_guides\01_DESIGN_SYSTEM.md
+ * 규칙: 케첩레드(#E83517)는 CTA 전용 — 한 뷰포트에 1곳만
+ */
+@theme {
+  --color-cobalt: #0047ab;
+  --color-cheddar: #f4bf1e;
+  --color-ketchup: #e83517;
+  --color-charcoal: #231815;
+  --color-cream: #ebeee8;
+  --color-crust: #bc802c;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-en: "Montserrat", "Pretendard Variable", Pretendard, sans-serif;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-hand: "Nanum Pen Script", "Pretendard Variable", cursive;
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer components {
+  /* 가로 스와이프 캐러셀용 스크롤바 숨김 */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 네온사인 칩 — 다크 필 + 코발트 글로우 (사장님 제공 레퍼런스 재해석) */
+  .neon-chip {
+    background: #232323;
+    color: #fff;
+    border: 2px solid #4b9bff;
+    border-radius: 9999px;
+    box-shadow:
+      0 0 6px rgba(59, 130, 246, 0.85),
+      0 0 18px rgba(37, 99, 235, 0.55),
+      0 0 42px rgba(37, 99, 235, 0.3),
+      inset 0 0 10px rgba(59, 130, 246, 0.35);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  }
+
+  /* Wandor 스타일 리퀴드 글라스 배지 (사장님 제공 프롬프트 재해석) */
+  .liquid-glass {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0.12) 30%,
+      rgba(255, 255, 255, 0.12) 70%,
+      rgba(255, 255, 255, 0.45)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+  }
+
+  ::selection {
+    @apply bg-cheddar text-charcoal;
+  }
+}
