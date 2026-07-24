@@ -27,3 +27,6 @@ dist-ssr
 .research
 *.xlsx
 
+# bkit plugin local state
+.bkit
+
