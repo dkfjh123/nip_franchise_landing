@@ -7,6 +7,7 @@
  */
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
+import { trackContactIntent, trackLead } from "../utils/track";
 
 const WEB3FORMS_ACCESS_KEY = "bd1bd820-f4c1-457c-98fc-c59633ec1555";
 
@@ -24,7 +25,15 @@ type Status = "idle" | "sending" | "done" | "error";
 
 export default function Section7Contact() {
   const formRef = useRef<HTMLFormElement>(null);
+  const intentSent = useRef(false);
   const [status, setStatus] = useState<Status>("idle");
+
+  // 폼에 처음 손을 댄 순간 = 문의 의향. 리드보다 자주 발생해 광고 최적화 학습에 쓴다.
+  function handleFirstInteraction() {
+    if (intentSent.current) return;
+    intentSent.current = true;
+    trackContactIntent({ content_name: "가맹 상담 폼" });
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,6 +63,8 @@ export default function Section7Contact() {
       const result = await res.json();
       if (result.success) {
         setStatus("done");
+        // 전송 성공한 경우에만 리드로 집계한다 (개인정보는 보내지 않는다)
+        trackLead({ content_name: "가맹 상담 신청" });
         form.reset();
       } else {
         setStatus("error");
@@ -90,6 +101,7 @@ export default function Section7Contact() {
         <motion.form
           ref={formRef}
           onSubmit={handleSubmit}
+          onFocusCapture={handleFirstInteraction}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
