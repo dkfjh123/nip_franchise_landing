@@ -1,7 +1,8 @@
 /*
  * Section 7 — 가맹 상담 폼 (#contact) (심리 단계: 행동)
- * 카피 출처: "피자집 창업? 3가지만 물어볼게요." / "아무나 받지 않습니다…" → 메타광고 v2
- * 폼 필드: 대표 확정 리드 선별 3질문 (창업 목적 / 직접 근무 / 시작 시기) + 기본 정보
+ * "3가지만 물어볼게요." 제목과 질문 번호는 사장님 확정(2026-12-16)으로 제거
+ * 폼 필드: 대표 확정 리드 선별 3질문 (업종변경·신규 창업 / 직접 근무 / 시작 시기) + 기본 정보
+ *           1번은 원래 "창업 목적" — 사장님 확정(2026-12-16)으로 업종변경·신규 창업 선택으로 교체
  * 전송: Web3Forms — 현재 nip_landing과 동일 키 사용(공개 안전 키, 같은 회사 수신함).
  *       ⚠️ 가맹 전용 ACCESS_KEY 발급 후 교체 권장 (subject로 가맹 문의 구분 중)
  */
@@ -20,6 +21,8 @@ const inputClass =
   "w-full rounded-xl border border-charcoal/15 bg-white px-4 py-3 text-[15px] text-charcoal placeholder:text-charcoal/35 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20 md:text-base";
 
 const labelClass = "mb-1.5 block text-sm font-bold text-charcoal";
+
+const STARTUP_TYPES = ["업종변경", "신규 창업"];
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -53,7 +56,7 @@ export default function Section7Contact() {
           from_name: "노아이디어피자 가맹 랜딩",
           성함: data.get("name"),
           연락처: data.get("phone"),
-          창업목적: data.get("purpose"),
+          창업형태: data.get("startupType"),
           직접근무: data.get("commitment"),
           시작시기: data.get("timing"),
           희망지역: data.get("region") || "(미입력)",
@@ -84,17 +87,11 @@ export default function Section7Contact() {
           transition={{ staggerChildren: 0.08 }}
           className="text-center"
         >
-          <motion.p
+          <motion.h2
             variants={fadeUp}
             className="font-en text-[11px] font-extrabold tracking-[0.3em] text-cobalt md:text-sm"
           >
             CONTACT
-          </motion.p>
-          <motion.h2
-            variants={fadeUp}
-            className="mt-4 break-keep font-sans text-[clamp(1.9rem,5vw,3.5rem)] font-black leading-[1.15] tracking-[-0.03em] text-charcoal"
-          >
-            3가지만 물어볼게요.
           </motion.h2>
         </motion.div>
 
@@ -106,7 +103,7 @@ export default function Section7Contact() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           variants={fadeUp}
-          className="mx-auto mt-10 w-full max-w-xl rounded-3xl border border-charcoal/5 bg-white p-6 shadow-sm md:mt-14 md:p-9"
+          className="mx-auto mt-6 w-full max-w-xl rounded-3xl border border-charcoal/5 bg-white p-6 shadow-sm md:mt-8 md:p-9"
         >
           <input
             type="checkbox"
@@ -140,23 +137,26 @@ export default function Section7Contact() {
           </div>
 
           <div className="mt-5">
-            <label htmlFor="purpose" className={labelClass}>
-              1. 창업 목적 <span className="text-ketchup">*</span>
-            </label>
-            <select id="purpose" name="purpose" required defaultValue="" className={inputClass}>
-              <option value="" disabled>
-                선택해주세요
-              </option>
-              <option value="생계">생계</option>
-              <option value="투자">투자</option>
-              <option value="경험">경험</option>
-              <option value="기타">기타</option>
-            </select>
+            <fieldset>
+              <legend className={labelClass}>
+                창업 형태 <span className="text-ketchup">*</span>
+              </legend>
+              <div className="grid grid-cols-2 gap-3">
+                {STARTUP_TYPES.map((type) => (
+                  <label key={type} className="cursor-pointer">
+                    <input type="radio" name="startupType" value={type} required className="peer sr-only" />
+                    <span className="block rounded-xl border border-charcoal/15 bg-white px-4 py-3 text-center text-[15px] font-bold text-charcoal/70 transition-colors peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-cobalt/40 md:text-base">
+                      {type}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
           <div className="mt-5">
             <label htmlFor="commitment" className={labelClass}>
-              2. 매장 직접 근무 가능 여부 <span className="text-ketchup">*</span>
+              매장 직접 근무 가능 여부 <span className="text-ketchup">*</span>
             </label>
             <select id="commitment" name="commitment" required defaultValue="" className={inputClass}>
               <option value="" disabled>
@@ -170,7 +170,7 @@ export default function Section7Contact() {
 
           <div className="mt-5">
             <label htmlFor="timing" className={labelClass}>
-              3. 예상 시작 시기 <span className="text-ketchup">*</span>
+              예상 시작 시기 <span className="text-ketchup">*</span>
             </label>
             <select id="timing" name="timing" required defaultValue="" className={inputClass}>
               <option value="" disabled>
@@ -227,8 +227,7 @@ export default function Section7Contact() {
 
           {status === "done" && (
             <p className="mt-4 break-keep text-center text-sm font-semibold text-cobalt">
-              접수됐습니다! 확인 후 연락드릴게요. 노아이디어피자는 같이 가기로 한 분과는 끝까지
-              같이 갑니다.
+              접수됐습니다. 확인 후 연락드리겠습니다.
             </p>
           )}
           {status === "error" && (
